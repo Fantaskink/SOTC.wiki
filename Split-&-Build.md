@@ -1,0 +1,5 @@
+There are two parts to re-creating a matching ROM image: **splitting the original file** into useful chunks and **compiling those chunks** back into a built ROM.
+
+We achieve the first step with a tool called [splat](https://github.com/ethteck/splat) which takes a yaml config with section addresses and extracts individual functions, assets and other game data. These are then processed via a [modified version of GCC](#) to create a final binary that is byte-for-byte equivalent with the original. Last, the checksum is compared to verify a matching build.
+
+Under the hood, splat uses spimdisasm to convert raw MIPS instructions into assembler code. The bulk of the decompilation process is to create C code that builds back to identical instructions using the EE GCC toolchain. There is also substantial work required to understand the non-code sections and make it possible to modify game assets like textures and 3D models.
